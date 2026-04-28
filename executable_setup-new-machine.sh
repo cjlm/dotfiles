@@ -26,6 +26,7 @@ brew install \
   llm \
   macos-trash \
   marp-cli \
+  mas \
   neovim \
   node \
   pnpm \
@@ -184,9 +185,8 @@ echo "  espanso service register && espanso start"
 echo "Remember to set your OpenAI API key:"
 echo "llm keys set openai"
 
-# Manual Mac App Store installs
-echo ""
-echo "Remember to install from Mac App Store:"
-echo "  - Dato"
-echo "  - 1Blocker"
-echo "  - Things 3"
+# Mac App Store installs (requires being signed in to App Store first;
+# `open -a "App Store"` then sign in if mas reports an auth error)
+mas install 904280696   # Things 3
+mas install 1470584107  # Dato
+mas install 1365531024  # 1Blocker
