@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Homebrew, then put it on PATH for the rest of this script
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -31,7 +32,7 @@ echo "Configuring macOS settings..."
 
 # Finder: show hidden files
 defaults write com.apple.finder AppleShowAllFiles TRUE
-killall Finder
+killall Finder || true
 
 # Downloads: stop tagging downloaded files with quarantine (skip "open from internet" prompt)
 defaults write com.apple.LaunchServices LSQuarantine -bool false
@@ -53,9 +54,14 @@ defaults write com.apple.trackpad.scroll SwipeBetweenPages -bool false
 # Note: writes to com.apple.universalaccess require Full Disk Access for the
 # terminal running this script (System Settings > Privacy & Security > Full Disk
 # Access). If skipped, configure manually in System Settings > Accessibility > Zoom.
-defaults write com.apple.universalaccess closeViewScrollWheelToggle -bool true
-defaults write com.apple.universalaccess HIDScrollZoomModifierMask -int 262144
-defaults write com.apple.universalaccess closeViewZoomFollowsFocus -bool true
+if ! {
+  defaults write com.apple.universalaccess closeViewScrollWheelToggle -bool true &&
+    defaults write com.apple.universalaccess HIDScrollZoomModifierMask -int 262144 &&
+    defaults write com.apple.universalaccess closeViewZoomFollowsFocus -bool true
+}; then
+  echo "Skipped zoom settings: grant this terminal Full Disk Access, or set them in" \
+    "System Settings > Accessibility > Zoom." >&2
+fi
 
 # Keyboard: disable press-and-hold for keys in favor of key repeat
 defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
@@ -65,11 +71,12 @@ defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
 
 # Dock: clear all persistent apps from the dock
-defaults write com.apple.dock persistent-apps -array; killall Dock
+defaults write com.apple.dock persistent-apps -array
+killall Dock || true
 
 # Menu bar: hide Siri icon
 defaults write com.apple.Siri StatusMenuVisible -bool false
-killall SystemUIServer
+killall SystemUIServer || true
 
 echo "macOS settings configured. Some changes may require a logout/restart."
 
