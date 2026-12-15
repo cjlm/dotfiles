@@ -9,13 +9,12 @@ fi
 brew install \
   actionlint \
   ast-grep \
-  bat \
+  bitwarden-cli \
   chezmoi \
   colima \
   diff-so-fancy \
   docker \
   docker-compose \
-  eza \
   fd \
   ffmpeg \
   fnm \
@@ -79,9 +78,6 @@ brew services start felixkratz/formulae/borders
 # Install ttok from custom tap
 brew install simonw/llm/ttok
 
-# Setup fzf (key-bindings + completion, no rc edits — .zshrc sources ~/.fzf.zsh itself)
-$(brew --prefix)/opt/fzf/install --key-bindings --completion --no-update-rc
-
 # Bootstrap Sublime Text Package Control. The Package Control.sublime-settings
 # tracked in dotfiles lists "ayu" under installed_packages, so it auto-installs
 # on first Sublime launch.
@@ -107,16 +103,8 @@ uv tool install pip-audit
 # Node global CLI tools (note: fnm's per-version globals — re-run after switching Node versions)
 npm install -g oxlint
 
-# Initialize chezmoi with your dotfiles
+# Initialize chezmoi with your dotfiles (prompts once for name + git email)
 chezmoi init --apply https://github.com/cjlm/dotfiles.git
-
-# Configure chezmoi data
-echo ""
-echo "Remember to configure chezmoi with your personal data:"
-echo "  Create/edit ~/.config/chezmoi/chezmoi.toml with:"
-echo "  [data]"
-echo "      name = \"Your Name\""
-echo "      email = \"your.email@example.com\""
 
 # macOS System Preferences
 echo "Configuring macOS settings..."
