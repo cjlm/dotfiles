@@ -4,6 +4,8 @@ path=(
   $HOME/bin
   $HOME/.local/bin
   $HOME/Library/pnpm
+  /opt/homebrew/opt/rustup/bin
+  $HOME/.cargo/bin
   $path
 )
 export PNPM_HOME="$HOME/Library/pnpm"
@@ -30,7 +32,6 @@ fi
 
 # Toolchains (quiet so agents' command output stays clean)
 eval "$(fnm env --use-on-cd --log-level quiet)"
-[ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
 eval "$(zoxide init zsh)"
 
 # Plugins, prompt, fzf

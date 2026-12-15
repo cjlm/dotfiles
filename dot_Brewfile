@@ -1,0 +1,92 @@
+# Installed by `brew bundle --global`. `brew bundle check --global` reports anything missing;
+# `brew bundle cleanup --global` lists what's installed but not declared here.
+
+tap "felixkratz/formulae"
+tap "nikitabobko/tap"
+
+# Shell
+brew "fzf"
+brew "starship"
+brew "zoxide"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+
+# Everyday CLI
+brew "bitwarden-cli"
+brew "chezmoi"
+brew "diff-so-fancy"
+brew "fd"
+brew "ffmpeg"
+brew "gh"
+brew "git"
+brew "jq"
+brew "macos-trash"
+brew "mas"
+brew "neovim"
+brew "ripgrep"
+brew "tailscale"
+brew "tesseract"
+brew "tmux"
+brew "tree"
+brew "watch"
+brew "wget"
+brew "yt-dlp"
+
+# Dev toolchains and linters
+brew "actionlint"
+brew "ast-grep"
+brew "cargo-deny"
+brew "fnm"
+brew "marp-cli"
+brew "node"
+brew "oxfmt"
+brew "oxlint"
+brew "pnpm"
+brew "prek"
+brew "python@3.13"
+brew "repomix"
+brew "rustup"
+brew "shellcheck"
+brew "shfmt"
+brew "uv"
+brew "zizmor"
+
+# Containers
+brew "colima"
+brew "docker"
+brew "docker-compose"
+
+# Window management
+brew "felixkratz/formulae/borders", restart_service: :changed
+cask "nikitabobko/tap/aerospace"
+cask "hammerspoon"
+cask "karabiner-elements"
+cask "jordanbaird-ice"
+
+# Apps
+cask "bitwarden"
+cask "claude"
+cask "claude-code"
+cask "espanso"
+cask "firefox"
+cask "google-chrome"
+cask "helium"
+cask "kitty"
+cask "librewolf"
+cask "obsidian"
+cask "slack"
+cask "sublime-merge"
+cask "sublime-text"
+cask "zed"
+
+# Mac App Store (sign in to the App Store first)
+mas "Things 3", id: 904280696
+mas "Dato", id: 1470584107
+mas "1Blocker", id: 1365531024
+
+# Python CLIs, each in its own uv-managed venv
+uv "llm"
+uv "pip-audit"
+uv "ruff"
+uv "ttok"
+uv "ty"
