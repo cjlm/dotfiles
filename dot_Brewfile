@@ -1,7 +1,6 @@
 # Installed by `brew bundle --global`. `brew bundle check --global` reports anything missing;
 # `brew bundle cleanup --global` lists what's installed but not declared here.
 
-tap "felixkratz/formulae"
 tap "nikitabobko/tap"
 
 # Shell
@@ -82,7 +81,6 @@ brew "docker"
 brew "docker-compose"
 
 # Window management
-brew "felixkratz/formulae/borders", restart_service: :changed
 cask "nikitabobko/tap/aerospace"
 cask "hammerspoon"
 cask "karabiner-elements"
