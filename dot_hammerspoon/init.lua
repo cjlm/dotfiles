@@ -64,7 +64,8 @@ local applicationHotkeys = {
     s = 'com.tinyspeck.slackmacgap',
     m = 'com.apple.MobileSMS',
     f = 'org.mozilla.firefox',
-    t = 'com.sublimetext.4',
+    -- t = 'com.sublimetext.4',
+    t = 'com.culturedcode.ThingsMac',
     p = 'com.apple.systempreferences',
     a = 'com.apple.ActivityMonitor',
     v = "com.microsoft.VSCode",
@@ -78,19 +79,20 @@ local applicationHotkeys = {
 
 local This = {} -- Quickly move to and from a specific app
 
-local previousApp = ""
+local previousApp = nil
 function switchToAndFromApp(bundleID)
     local focusedWindow = hs.window.focusedWindow()
-    if focusedWindow == nil then
+    local focusedApp = focusedWindow and focusedWindow:application()
+    if focusedApp == nil then
         hs.application.launchOrFocusByBundleID(bundleID)
-    elseif focusedWindow:application():bundleID() == bundleID then
-        if previousApp == nil then
-            hs.window.switcher.nextWindow()
-        else
+    elseif focusedApp:bundleID() == bundleID then
+        if previousApp and previousApp:isRunning() then
             previousApp:activate()
+        else
+            hs.window.switcher.nextWindow()
         end
     else
-        previousApp = focusedWindow:application()
+        previousApp = focusedApp
         hs.application.launchOrFocusByBundleID(bundleID)
     end
 end

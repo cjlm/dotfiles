@@ -1,7 +1,13 @@
 {
-    "installed_packages": [
-        "A File Icon",
-        "Package Control",
-        "ayu"
-    ]
+	"bootstrapped": true,
+	"in_process_packages":
+	[
+	],
+	"installed_packages":
+	[
+		"A File Icon",
+		"ayu",
+		"MarkdownPreview",
+		"Package Control",
+	],
 }

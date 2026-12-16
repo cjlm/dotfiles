@@ -16,7 +16,12 @@
 # You can also specify the key variant, such as LEFT_CTRL, RIGHT_SHIFT, etc...
 # toggle_key: ALT
 # You can also disable the toggle key completely with
-# toggle_key: OFF
+toggle_key: OFF
+
+# --- Search bar shortcut
+# The search bar defaults to ALT+SPACE on macOS, which collides with other
+# window/launcher shortcuts. Disable it (or remap, e.g. "CTRL+SHIFT+SPACE").
+search_shortcut: OFF
 
 # --- Injection Backend
 
