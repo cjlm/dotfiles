@@ -43,11 +43,6 @@ source <(fzf --zsh)
 eval "$(starship init zsh)"
 
 alias vim="nvim"
-alias s="kitty +kitten ssh"
-
-t() {
-  tree -I '.git|node_modules|.DS_Store' --dirsfirst --filelimit 15 -L ${1:-3} -aC $2
-}
 
 # cw PROJECT: open Claude Code in ~/Workspace/PROJECT, in a new Rex tab when inside Rex
 cw() {
@@ -65,3 +60,6 @@ cw() {
 _cw() { _files -W ~/Workspace -/ }
 compdef _cw cw
 
+
+# Secrets and per-machine settings (untracked, chmod 600)
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local

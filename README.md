@@ -47,7 +47,7 @@ If you prefer to do it step by step:
 - Editor: Neovim and Zed configurations
 - Terminal: Kitty configuration
 - Window Management: Aerospace, Karabiner, Hammerspoon
-- Text Expansion: Espanso
+- Text expansion: macOS Text Replacements (synced by iCloud, not in this repo)
 - Git: Global gitconfig and ignore files
 - Packages: `~/.Brewfile` (formulae, casks, App Store apps, uv tools), installed with `brew bundle --global`
 

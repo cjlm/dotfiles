@@ -84,17 +84,10 @@ echo "macOS settings configured. Some changes may require a logout/restart."
 #   - Karabiner-Elements: Input Monitoring + Driver Extension
 #   - AeroSpace:          Accessibility
 #   - Hammerspoon:        Accessibility
-#   - Espanso:            Accessibility + Input Monitoring
 echo ""
 echo "Grant required Privacy & Security permissions to:"
 echo "  Karabiner-Elements (Input Monitoring + Driver Extension)"
 echo "  AeroSpace, Hammerspoon (Accessibility)"
-echo "  Espanso (Accessibility + Input Monitoring)"
-
-# Espanso: register as login service (run AFTER granting permissions above)
-echo ""
-echo "After granting Espanso permissions, run:"
-echo "  espanso service register && espanso start"
 
 # Configure OpenAI API key for llm
 echo "Remember to set your OpenAI API key:"
