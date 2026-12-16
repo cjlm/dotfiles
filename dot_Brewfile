@@ -88,7 +88,6 @@ cask "jordanbaird-ice"
 cask "hiddenbar"
 
 # Apps
-cask "aware"
 cask "bitwarden"
 cask "choosy"
 cask "claude"
@@ -102,7 +101,6 @@ cask "google-chrome"
 cask "google-drive"
 cask "grandperspective"
 cask "granola"
-cask "helium"
 cask "inkscape"
 cask "kitty"
 cask "librewolf"
@@ -116,6 +114,7 @@ cask "zen"
 
 # Mac App Store (sign in to the App Store first)
 mas "Things 3", id: 904280696
+mas "Aware", id: 1082170746
 mas "Dato", id: 1470584107
 mas "iA Writer", id: 775737590
 mas "1Blocker", id: 1365531024
