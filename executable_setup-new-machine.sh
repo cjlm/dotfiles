@@ -1,85 +1,23 @@
 #!/bin/bash
+set -euo pipefail
 
-# Install Homebrew (macOS)
-if [[ "$OSTYPE" == "darwin"* ]]; then
-  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-fi
+# Homebrew, then put it on PATH for the rest of this script
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# Install tools via Homebrew (alphabetical)
-brew install \
-  actionlint \
-  ast-grep \
-  bat \
-  chezmoi \
-  colima \
-  diff-so-fancy \
-  docker \
-  docker-compose \
-  eza \
-  fd \
-  ffmpeg \
-  fnm \
-  fzf \
-  gh \
-  git \
-  jq \
-  llm \
-  macos-trash \
-  marp-cli \
-  neovim \
-  node \
-  pnpm \
-  python@3.13 \
-  repomix \
-  ripgrep \
-  rustup \
-  shellcheck \
-  shfmt \
-  starship \
-  tailscale \
-  tesseract \
-  tmux \
-  tree \
-  uv \
-  watch \
-  wget \
-  yt-dlp \
-  zizmor \
-  zoxide \
-  zsh-autosuggestions \
-  zsh-syntax-highlighting
+# Dotfiles first: they bring ~/.Brewfile (prompts once for name + git email)
+brew install chezmoi
+chezmoi init --apply https://github.com/cjlm/dotfiles.git
 
-# Install casks
-brew install --cask \
-  kitty \
-  nikitabobko/tap/aerospace \
-  hammerspoon \
-  karabiner-elements \
-  bitwarden \
-  obsidian \
-  sublime-text \
-  sublime-merge \
-  zed \
-  google-chrome \
-  firefox \
-  librewolf \
-  slack \
-  espanso \
-  jordanbaird-ice \
-  helium \
-  claude \
-  claude-code
+# Everything declared in ~/.Brewfile: formulae, casks, App Store apps, uv tools
+# (Mac App Store entries need you signed in to the App Store first)
+brew bundle --global
 
-# Install borders for AeroSpace
-brew tap FelixKratz/formulae
-brew install borders
-brew services start felixkratz/formulae/borders
-
-# Install ttok from custom tap
-brew install simonw/llm/ttok
-
-# Setup fzf (key-bindings + completion, no rc edits — .zshrc sources ~/.fzf.zsh itself)
-$(brew --prefix)/opt/fzf/install --key-bindings --completion --no-update-rc
+# Rust toolchain via Homebrew's rustup (keg-only; .zshrc puts it on PATH)
+export PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+rustup default stable
+rustup component add rust-analyzer rust-src
+rustup target add wasm32-unknown-unknown
 
 # Bootstrap Sublime Text Package Control. The Package Control.sublime-settings
 # tracked in dotfiles lists "ayu" under installed_packages, so it auto-installs
@@ -89,40 +27,12 @@ mkdir -p "$SUBLIME_INSTALLED_DIR"
 curl -fsSL -o "$SUBLIME_INSTALLED_DIR/Package Control.sublime-package" \
   https://download.sublimetext.com/Package%20Control.sublime-package
 
-# Setup rustup toolchain (don't modify shell profile — dotfiles' .zshrc sources $HOME/.cargo/env)
-rustup-init -y --default-toolchain stable --no-modify-path
-source "$HOME/.cargo/env"
-rustup component add rust-analyzer rust-src
-rustup target add wasm32-unknown-unknown
-
-# Cargo-installed binaries (compiles from source — slow on first run)
-cargo install prek cargo-deny
-
-# Python CLI tools via uv (isolated venvs per tool)
-uv tool install ruff
-uv tool install ty
-uv tool install pip-audit
-
-# Node global CLI tools (note: fnm's per-version globals — re-run after switching Node versions)
-npm install -g oxlint
-
-# Initialize chezmoi with your dotfiles
-chezmoi init --apply https://github.com/cjlm/dotfiles.git
-
-# Configure chezmoi data
-echo ""
-echo "Remember to configure chezmoi with your personal data:"
-echo "  Create/edit ~/.config/chezmoi/chezmoi.toml with:"
-echo "  [data]"
-echo "      name = \"Your Name\""
-echo "      email = \"your.email@example.com\""
-
 # macOS System Preferences
 echo "Configuring macOS settings..."
 
 # Finder: show hidden files
 defaults write com.apple.finder AppleShowAllFiles TRUE
-killall Finder
+killall Finder || true
 
 # Downloads: stop tagging downloaded files with quarantine (skip "open from internet" prompt)
 defaults write com.apple.LaunchServices LSQuarantine -bool false
@@ -144,9 +54,14 @@ defaults write com.apple.trackpad.scroll SwipeBetweenPages -bool false
 # Note: writes to com.apple.universalaccess require Full Disk Access for the
 # terminal running this script (System Settings > Privacy & Security > Full Disk
 # Access). If skipped, configure manually in System Settings > Accessibility > Zoom.
-defaults write com.apple.universalaccess closeViewScrollWheelToggle -bool true
-defaults write com.apple.universalaccess HIDScrollZoomModifierMask -int 262144
-defaults write com.apple.universalaccess closeViewZoomFollowsFocus -bool true
+if ! {
+  defaults write com.apple.universalaccess closeViewScrollWheelToggle -bool true &&
+    defaults write com.apple.universalaccess HIDScrollZoomModifierMask -int 262144 &&
+    defaults write com.apple.universalaccess closeViewZoomFollowsFocus -bool true
+}; then
+  echo "Skipped zoom settings: grant this terminal Full Disk Access, or set them in" \
+    "System Settings > Accessibility > Zoom." >&2
+fi
 
 # Keyboard: disable press-and-hold for keys in favor of key repeat
 defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
@@ -156,11 +71,12 @@ defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
 
 # Dock: clear all persistent apps from the dock
-defaults write com.apple.dock persistent-apps -array; killall Dock
+defaults write com.apple.dock persistent-apps -array
+killall Dock || true
 
 # Menu bar: hide Siri icon
 defaults write com.apple.Siri StatusMenuVisible -bool false
-killall SystemUIServer
+killall SystemUIServer || true
 
 echo "macOS settings configured. Some changes may require a logout/restart."
 
@@ -183,10 +99,3 @@ echo "  espanso service register && espanso start"
 # Configure OpenAI API key for llm
 echo "Remember to set your OpenAI API key:"
 echo "llm keys set openai"
-
-# Manual Mac App Store installs
-echo ""
-echo "Remember to install from Mac App Store:"
-echo "  - Dato"
-echo "  - 1Blocker"
-echo "  - Things 3"

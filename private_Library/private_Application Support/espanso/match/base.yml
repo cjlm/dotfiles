@@ -15,17 +15,17 @@ matches:
   - trigger: ":best"
     replace: "Best,\nChristian"
 
-  - trigger: ":gv"
-    replace: "G.V()"
-
-  - trigger: ":Gv"
-    replace: "G.V()"
-
   - trigger: ":pdh"
     replace: "Please don't hesitate to let me know if you need anything."
 
   - trigger: ":poc"
     replace: "I'm your best point of contact for any product or licensing questions."
+
+  - trigger: ":aportee"
+    replace: "à portée"
+
+  - trigger: ":30min"
+    replace: "https://calendar.app.google/PSRM6kkStDUsqNjv7"
 
   # NOTE: espanso uses YAML to define matches, so pay attention to the indentation!
 

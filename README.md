@@ -29,6 +29,11 @@ If you prefer to do it step by step:
    chezmoi init --apply https://github.com/cjlm/dotfiles.git
    ```
 
+   Then install everything in the Brewfile:
+   ```bash
+   brew bundle --global
+   ```
+
 4. Set OpenAI API key for llm tool:
    ```bash
    llm keys set openai
@@ -44,7 +49,7 @@ If you prefer to do it step by step:
 - Window Management: Aerospace, Karabiner, Hammerspoon
 - Text Expansion: Espanso
 - Git: Global gitconfig and ignore files
-- Development tools: All Homebrew packages and casks
+- Packages: `~/.Brewfile` (formulae, casks, App Store apps, uv tools), installed with `brew bundle --global`
 
 ## Updating
 

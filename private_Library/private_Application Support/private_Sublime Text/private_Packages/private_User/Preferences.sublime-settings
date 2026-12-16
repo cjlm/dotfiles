@@ -2,7 +2,7 @@
 // and are overridden in turn by syntax-specific settings.
 {
 	"color_scheme": "Packages/ayu/ayu-mirage.sublime-color-scheme",
-	"font_size": 15,
+	"font_size": 20,
 	"theme": "ayu-mirage.sublime-theme",
 	"translate_tabs_to_spaces": true,
 	"ignored_packages": [
@@ -41,4 +41,8 @@
 	],
 	"auto_complete_commit_on_tab": true,
 	"show_panel_on_build": false,
+	"index_files": true,
+	"file_icon_theme":
+	[
+	],
 }
