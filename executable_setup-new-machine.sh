@@ -37,14 +37,16 @@ killall Finder || true
 # Downloads: stop tagging downloaded files with quarantine (skip "open from internet" prompt)
 defaults write com.apple.LaunchServices LSQuarantine -bool false
 
-# Trackpad: enable tap to click for this user and for the login screen
+# Trackpad: enable tap to click (built-in and Magic Trackpad) for this user and the login screen
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
 # Trackpad: enable right-click
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadCornerSecondaryClick -int 0
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadRightClick -bool true
+defaults write com.apple.AppleMultitouchTrackpad TrackpadRightClick -bool true
 defaults -currentHost write NSGlobalDomain com.apple.trackpad.enableSecondaryClick -bool true
 
 # Trackpad: disable swipe between pages
