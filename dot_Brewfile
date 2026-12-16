@@ -1,6 +1,7 @@
 # Installed by `brew bundle --global`. `brew bundle check --global` reports anything missing;
 # `brew bundle cleanup --global` lists what's installed but not declared here.
 
+tap "incoai/tap"
 tap "nikitabobko/tap"
 
 # Shell
@@ -73,6 +74,9 @@ brew "shfmt"
 brew "tig"
 brew "uv"
 brew "zizmor"
+
+# Local models
+brew "incoai/tap/splash"
 
 # Containers
 brew "colima"
