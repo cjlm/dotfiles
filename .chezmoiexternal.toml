@@ -1,0 +1,13 @@
+# Sublime Text: Preferences.sublime-settings uses the ayu scheme, so ship ayu and
+# Package Control with the settings. Package Control installs the rest of
+# installed_packages from Package Control.sublime-settings on first launch.
+
+["Library/Application Support/Sublime Text/Installed Packages/Package Control.sublime-package"]
+type = "file"
+url = "https://github.com/sublimehq/package_control/releases/download/4.2.8/Package.Control.sublime-package"
+
+["Library/Application Support/Sublime Text/Packages/ayu"]
+type = "archive"
+url = "https://github.com/dempfi/ayu/archive/670ff6a238edfd343dc58f895930a56da30570dd.tar.gz"
+stripComponents = 1
+exclude = ["*/src/**", "*/test/**", "*/node_modules/**"]
